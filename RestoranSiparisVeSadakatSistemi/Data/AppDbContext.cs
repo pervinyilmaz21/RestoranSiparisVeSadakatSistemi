@@ -24,6 +24,7 @@ namespace RestoranSiparisVeSadakatSistemi.Data
         public DbSet<SiparisDetay> SiparisDetaylari { get; set; }
         public DbSet<PuanHareket> PuanHareketleri { get; set; }
         public DbSet<Odeme> Odemeler {  get; set; }
+        public DbSet<Masa> Masalar { get; set; }   // Hafta 11
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

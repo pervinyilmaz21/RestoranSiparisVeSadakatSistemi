@@ -46,6 +46,8 @@
             this.btnSil = new System.Windows.Forms.Button();
             this.btnTemizle = new System.Windows.Forms.Button();
             this.btnSipariseGec = new System.Windows.Forms.Button();
+            this.btnMasaYonetimi = new System.Windows.Forms.Button();
+            this.btnQrSiparis = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUrunler)).BeginInit();
             this.SuspendLayout();
             // 
@@ -248,6 +250,30 @@
             this.btnSipariseGec.UseVisualStyleBackColor = false;
             this.btnSipariseGec.Click += new System.EventHandler(this.btnSipariseGec_Click);
             // 
+            // btnMasaYonetimi
+            // 
+            this.btnMasaYonetimi.BackColor = System.Drawing.Color.Moccasin;
+            this.btnMasaYonetimi.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnMasaYonetimi.Location = new System.Drawing.Point(544, 728);
+            this.btnMasaYonetimi.Name = "btnMasaYonetimi";
+            this.btnMasaYonetimi.Size = new System.Drawing.Size(231, 38);
+            this.btnMasaYonetimi.TabIndex = 18;
+            this.btnMasaYonetimi.Text = "MASA YÖNETİMİ";
+            this.btnMasaYonetimi.UseVisualStyleBackColor = false;
+            this.btnMasaYonetimi.Click += new System.EventHandler(this.btnMasaYonetimi_Click);
+            // 
+            // btnQrSiparis
+            // 
+            this.btnQrSiparis.BackColor = System.Drawing.Color.Moccasin;
+            this.btnQrSiparis.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnQrSiparis.Location = new System.Drawing.Point(790, 728);
+            this.btnQrSiparis.Name = "btnQrSiparis";
+            this.btnQrSiparis.Size = new System.Drawing.Size(231, 38);
+            this.btnQrSiparis.TabIndex = 19;
+            this.btnQrSiparis.Text = "QR İLE SİPARİŞ";
+            this.btnQrSiparis.UseVisualStyleBackColor = false;
+            this.btnQrSiparis.Click += new System.EventHandler(this.btnQrSiparis_Click);
+            // 
             // UrunYonetimForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -255,6 +281,8 @@
             this.BackgroundImage = global::RestoranSiparisVeSadakatSistemi.Properties.Resources._0bdca308_b8aa_4a3c_88b9_0c04193e5b0d;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1279, 809);
+            this.Controls.Add(this.btnQrSiparis);
+            this.Controls.Add(this.btnMasaYonetimi);
             this.Controls.Add(this.btnSipariseGec);
             this.Controls.Add(this.btnTemizle);
             this.Controls.Add(this.btnSil);
@@ -302,5 +330,7 @@
         private System.Windows.Forms.Button btnSil;
         private System.Windows.Forms.Button btnTemizle;
         private System.Windows.Forms.Button btnSipariseGec;
+        private System.Windows.Forms.Button btnMasaYonetimi;
+        private System.Windows.Forms.Button btnQrSiparis;
     }
 }

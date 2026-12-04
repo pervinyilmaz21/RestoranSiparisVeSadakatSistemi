@@ -47,9 +47,13 @@
             this.lblKampanya = new System.Windows.Forms.Label();
             this.lblOneriBilgi = new System.Windows.Forms.Label();
             this.btnOneriyiSepeteEkle = new System.Windows.Forms.Button();
+            this.lblGecmisSiparisler = new System.Windows.Forms.Label();
+            this.dgwGecmisSiparisler = new System.Windows.Forms.DataGridView();
+            this.lblMasa = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgwUrunler)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgwSepet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownAdet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgwGecmisSiparisler)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -71,7 +75,7 @@
             this.dgwUrunler.Name = "dgwUrunler";
             this.dgwUrunler.RowHeadersWidth = 51;
             this.dgwUrunler.RowTemplate.Height = 24;
-            this.dgwUrunler.Size = new System.Drawing.Size(587, 409);
+            this.dgwUrunler.Size = new System.Drawing.Size(587, 260);
             this.dgwUrunler.TabIndex = 1;
             // 
             // label2
@@ -127,6 +131,7 @@
             this.cmbMusteriler.Name = "cmbMusteriler";
             this.cmbMusteriler.Size = new System.Drawing.Size(120, 32);
             this.cmbMusteriler.TabIndex = 6;
+            this.cmbMusteriler.SelectedIndexChanged += new System.EventHandler(this.cmbMusteriler_SelectedIndexChanged);
             // 
             // label5
             // 
@@ -261,6 +266,44 @@
             this.btnOneriyiSepeteEkle.UseVisualStyleBackColor = true;
             this.btnOneriyiSepeteEkle.Click += new System.EventHandler(this.btnOneriyiSepeteEkle_Click);
             // 
+            // lblGecmisSiparisler
+            // 
+            this.lblGecmisSiparisler.AutoSize = true;
+            this.lblGecmisSiparisler.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.lblGecmisSiparisler.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblGecmisSiparisler.Location = new System.Drawing.Point(12, 358);
+            this.lblGecmisSiparisler.Name = "lblGecmisSiparisler";
+            this.lblGecmisSiparisler.Size = new System.Drawing.Size(250, 24);
+            this.lblGecmisSiparisler.TabIndex = 19;
+            this.lblGecmisSiparisler.Text = "Müşterinin Geçmiş Siparişleri";
+            // 
+            // dgwGecmisSiparisler
+            // 
+            this.dgwGecmisSiparisler.AllowUserToAddRows = false;
+            this.dgwGecmisSiparisler.AllowUserToDeleteRows = false;
+            this.dgwGecmisSiparisler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgwGecmisSiparisler.BackgroundColor = System.Drawing.SystemColors.ActiveCaption;
+            this.dgwGecmisSiparisler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgwGecmisSiparisler.Location = new System.Drawing.Point(12, 388);
+            this.dgwGecmisSiparisler.Name = "dgwGecmisSiparisler";
+            this.dgwGecmisSiparisler.ReadOnly = true;
+            this.dgwGecmisSiparisler.RowHeadersVisible = false;
+            this.dgwGecmisSiparisler.RowHeadersWidth = 51;
+            this.dgwGecmisSiparisler.RowTemplate.Height = 24;
+            this.dgwGecmisSiparisler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgwGecmisSiparisler.Size = new System.Drawing.Size(587, 112);
+            this.dgwGecmisSiparisler.TabIndex = 20;
+            // 
+            // lblMasa
+            // 
+            this.lblMasa.AutoSize = true;
+            this.lblMasa.BackColor = System.Drawing.Color.Moccasin;
+            this.lblMasa.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblMasa.Location = new System.Drawing.Point(1000, 14);
+            this.lblMasa.Name = "lblMasa";
+            this.lblMasa.Size = new System.Drawing.Size(0, 24);
+            this.lblMasa.TabIndex = 21;
+            // 
             // SiparisYonetimForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -268,6 +311,9 @@
             this.BackgroundImage = global::RestoranSiparisVeSadakatSistemi.Properties.Resources._55c759af_8bf5_4b18_9346_9f21411a24b4;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1412, 795);
+            this.Controls.Add(this.lblMasa);
+            this.Controls.Add(this.dgwGecmisSiparisler);
+            this.Controls.Add(this.lblGecmisSiparisler);
             this.Controls.Add(this.btnOneriyiSepeteEkle);
             this.Controls.Add(this.lblOneriBilgi);
             this.Controls.Add(this.lblKampanya);
@@ -293,6 +339,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgwUrunler)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgwSepet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownAdet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgwGecmisSiparisler)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -319,5 +366,8 @@
         private System.Windows.Forms.Label lblKampanya;
         private System.Windows.Forms.Label lblOneriBilgi;
         private System.Windows.Forms.Button btnOneriyiSepeteEkle;
+        private System.Windows.Forms.Label lblGecmisSiparisler;
+        private System.Windows.Forms.DataGridView dgwGecmisSiparisler;
+        private System.Windows.Forms.Label lblMasa;
     }
 }

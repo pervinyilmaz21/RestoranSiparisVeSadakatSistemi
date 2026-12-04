@@ -15,10 +15,20 @@ namespace RestoranSiparisVeSadakatSistemi
         private readonly BildirimServisi bildirimServisi = new BildirimServisi();
         private readonly OneriServisi oneriServisi = new OneriServisi();
         private OneriSonucu sonOneri;
+        private readonly MasaServisi masaServisi = new MasaServisi(); // Hafta 11
+        private readonly int? masaId;   // Hafta 11: QR ile açıldıysa siparişin bağlanacağı masa
+        private readonly int masaNo;
 
         public SiparisYonetimForm()
         {
             InitializeComponent();
+        }
+
+        // Hafta 11: QR ile sipariş - masa QR'dan gelir, kullanıcı değiştiremez
+        public SiparisYonetimForm(int masaId, int masaNo) : this()
+        {
+            this.masaId = masaId;
+            this.masaNo = masaNo;
         }
 
         private void SiparisYonetimForm_Load(object sender, EventArgs e)
@@ -26,6 +36,18 @@ namespace RestoranSiparisVeSadakatSistemi
             SepetTablosunuOlustur();
             UrunleriGetir();
             MusterileriGetir();
+            GecmisSiparisleriGetir(); // Hafta 10: seçili müşterinin geçmiş siparişleri
+
+            // Hafta 11: siparişin hangi masaya bağlanacağını göster
+            if (masaId.HasValue)
+            {
+                lblMasa.Text = "Masa " + masaNo + " (QR ile sipariş)";
+                this.Text = "Sipariş - Masa " + masaNo;
+            }
+            else
+            {
+                lblMasa.Text = "Masasız sipariş (kasa)";
+            }
         }
 
         private void SepetTablosunuOlustur()
@@ -63,6 +85,56 @@ namespace RestoranSiparisVeSadakatSistemi
             }
         }
 
+        // Hafta 10: seçili müşterinin geçmiş siparişlerini tabloda gösterir
+        private void GecmisSiparisleriGetir()
+        {
+            if (cmbMusteriler.SelectedValue == null)
+            {
+                dgwGecmisSiparisler.DataSource = null;
+                return;
+            }
+
+            int musteriId;
+            if (!int.TryParse(cmbMusteriler.SelectedValue.ToString(), out musteriId))
+            {
+                return; // ComboBox dolarken değer henüz müşteri nesnesi olabilir
+            }
+
+            using (var db = new AppDbContext())
+            {
+                var gecmis = (from d in db.SiparisDetaylari
+                              join s in db.Siparisler on d.SiparisID equals s.SiparisID
+                              join u in db.Urunler on d.UrunID equals u.UrunID
+                              where s.MusteriID == musteriId
+                              orderby s.Tarih descending
+                              select new
+                              {
+                                  SiparisNo = s.SiparisID,
+                                  s.Tarih,
+                                  Urun = u.UrunAdi,
+                                  d.Adet,
+                                  d.BirimFiyat,
+                                  Tutar = d.Adet * d.BirimFiyat,
+                                  Masa = (int?)s.Masa.MasaNo,
+                                  s.Durum
+                              }).ToList();
+
+                dgwGecmisSiparisler.DataSource = gecmis;
+            }
+        }
+
+        private void cmbMusteriler_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                GecmisSiparisleriGetir();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Geçmiş siparişler yüklenemedi: " + ex.Message);
+            }
+        }
+
        
         
 
@@ -91,6 +163,15 @@ namespace RestoranSiparisVeSadakatSistemi
             {
                 MessageBox.Show("Lütfen 16 haneli kart numarasını girin!");
                 return;
+            }
+            if (masaId.HasValue) // Hafta 11: ödemeden önce masa hâlâ sipariş alabiliyor mu?
+            {
+                IslemSonucu masaKontrol = masaServisi.MasaSiparisAlabilirMi(masaId.Value);
+                if (!masaKontrol.Basarili)
+                {
+                    MessageBox.Show(masaKontrol.Mesaj, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
             }
 
             // ---- 2) Toplam tutarı hesapla (ödemeden önce lazım) ----
@@ -134,6 +215,16 @@ namespace RestoranSiparisVeSadakatSistemi
                     yeniSiparis.MusteriID = Convert.ToInt32(cmbMusteriler.SelectedValue);
                     yeniSiparis.Tarih = DateTime.Now;
                     yeniSiparis.Durum = "Ödendi"; // Hafta 9: ödeme alındı
+
+                    if (masaId.HasValue)
+                    {
+                        yeniSiparis.MasaID = masaId.Value;          // Hafta 11: sipariş QR'daki masaya bağlanır
+                        Masa masa = db.Masalar.Find(masaId.Value);
+                        if (masa != null)
+                        {
+                            masa.Durum = MasaServisi.DurumDolu;     // Aynı SaveChanges ile masa "Dolu" olur
+                        }
+                    }
                     yeniSiparis.SiparisDetayları = new System.Collections.Generic.List<SiparisDetay>();
 
                     foreach (DataRow row in sepetTablosu.Rows)
@@ -190,6 +281,7 @@ namespace RestoranSiparisVeSadakatSistemi
 
                 sepetTablosu.Rows.Clear();
                 mskKartNo.Clear();
+                GecmisSiparisleriGetir(); // Hafta 10: yeni sipariş geçmişte hemen görünsün
 
                 // ---- 5) Müşteriye bildirim gönder (Mailtrap API) ----
                 string konu = "Siparişiniz alındı - #" + siparisNo;
@@ -198,6 +290,7 @@ namespace RestoranSiparisVeSadakatSistemi
                     $"#{siparisNo} numaralı siparişiniz alındı ve ödemeniz onaylandı.\n" +
                     $"Tutar: {genelToplam:N2} TL\n" +
                     $"İşlem No: {odeme.IslemNo}\n" +
+                    (masaId.HasValue ? $"Masa: {masaNo}\n" : "") +
                     $"Sipariş durumu: Ödendi\n" +
                     $"Kazandığınız puan: {kazanilanPuan}\n" +
                     $"Toplam puanınız: {toplamPuan}\n\n" +

@@ -228,5 +228,23 @@ namespace RestoranSiparisVeSadakatSistemi
             SiparisFormu.Show();
             this.Hide();
         }
+
+        // Hafta 11: personel için masa yönetimi (QR üretme, masa ve sipariş durumu)
+        private void btnMasaYonetimi_Click(object sender, EventArgs e)
+        {
+            MasaYonetimForm masaFormu = new MasaYonetimForm();
+            masaFormu.FormClosed += (s, e2) => this.Show();
+            masaFormu.Show();
+            this.Hide();
+        }
+
+        // Hafta 11: müşterinin masadaki QR kodu okutarak sipariş vermesi
+        private void btnQrSiparis_Click(object sender, EventArgs e)
+        {
+            QrSiparisForm qrFormu = new QrSiparisForm();
+            qrFormu.FormClosed += (s, e2) => this.Show();
+            qrFormu.Show();
+            this.Hide();
+        }
     }
 }

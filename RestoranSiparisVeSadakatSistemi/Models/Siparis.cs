@@ -13,6 +13,7 @@ namespace RestoranSiparisVeSadakatSistemi.Models
         [Key]
         public int SiparisID { get; set; }
         public int? MasaID { get; set; }
+        public virtual Masa Masa { get; set; }   // Hafta 11: siparişin verildiği masa (QR ile)
         public int? MusteriID { get; set; }
         public virtual Musteri Musteri { get; set; }
 
