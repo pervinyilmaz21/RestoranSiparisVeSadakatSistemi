@@ -48,6 +48,7 @@
             this.btnSipariseGec = new System.Windows.Forms.Button();
             this.btnMasaYonetimi = new System.Windows.Forms.Button();
             this.btnQrSiparis = new System.Windows.Forms.Button();
+            this.btnSatisRaporu = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUrunler)).BeginInit();
             this.SuspendLayout();
             // 
@@ -274,6 +275,18 @@
             this.btnQrSiparis.UseVisualStyleBackColor = false;
             this.btnQrSiparis.Click += new System.EventHandler(this.btnQrSiparis_Click);
             // 
+            // btnSatisRaporu
+            // 
+            this.btnSatisRaporu.BackColor = System.Drawing.Color.Moccasin;
+            this.btnSatisRaporu.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnSatisRaporu.Location = new System.Drawing.Point(298, 728);
+            this.btnSatisRaporu.Name = "btnSatisRaporu";
+            this.btnSatisRaporu.Size = new System.Drawing.Size(231, 38);
+            this.btnSatisRaporu.TabIndex = 20;
+            this.btnSatisRaporu.Text = "SATIŞ RAPORU";
+            this.btnSatisRaporu.UseVisualStyleBackColor = false;
+            this.btnSatisRaporu.Click += new System.EventHandler(this.btnSatisRaporu_Click);
+            // 
             // UrunYonetimForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -281,6 +294,7 @@
             this.BackgroundImage = global::RestoranSiparisVeSadakatSistemi.Properties.Resources._0bdca308_b8aa_4a3c_88b9_0c04193e5b0d;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1279, 809);
+            this.Controls.Add(this.btnSatisRaporu);
             this.Controls.Add(this.btnQrSiparis);
             this.Controls.Add(this.btnMasaYonetimi);
             this.Controls.Add(this.btnSipariseGec);
@@ -332,5 +346,6 @@
         private System.Windows.Forms.Button btnSipariseGec;
         private System.Windows.Forms.Button btnMasaYonetimi;
         private System.Windows.Forms.Button btnQrSiparis;
+        private System.Windows.Forms.Button btnSatisRaporu;
     }
 }

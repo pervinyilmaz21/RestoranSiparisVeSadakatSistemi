@@ -246,5 +246,15 @@ namespace RestoranSiparisVeSadakatSistemi
             qrFormu.Show();
             this.Hide();
         }
+
+        private void btnSatisRaporu_Click(object sender, EventArgs e)
+       
+        {
+            RaporForm raporFormu = new RaporForm();
+            raporFormu.FormClosed += (s, e2) => this.Show();
+            raporFormu.Show();
+            this.Hide();
+        }
     }
+    
 }
