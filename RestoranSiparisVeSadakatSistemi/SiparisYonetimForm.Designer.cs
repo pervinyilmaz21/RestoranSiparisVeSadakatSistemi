@@ -50,6 +50,9 @@
             this.lblGecmisSiparisler = new System.Windows.Forms.Label();
             this.dgwGecmisSiparisler = new System.Windows.Forms.DataGridView();
             this.lblMasa = new System.Windows.Forms.Label();
+            this.lblPuanBakiye = new System.Windows.Forms.Label();
+            this.chkPuanKullan = new System.Windows.Forms.CheckBox();
+            this.lblIndirim = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgwUrunler)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgwSepet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownAdet)).BeginInit();
@@ -304,6 +307,38 @@
             this.lblMasa.Size = new System.Drawing.Size(0, 24);
             this.lblMasa.TabIndex = 21;
             // 
+            // lblPuanBakiye
+            // 
+            this.lblPuanBakiye.BackColor = System.Drawing.Color.Moccasin;
+            this.lblPuanBakiye.Font = new System.Drawing.Font("Microsoft YaHei", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblPuanBakiye.Location = new System.Drawing.Point(372, 636);
+            this.lblPuanBakiye.Name = "lblPuanBakiye";
+            this.lblPuanBakiye.Size = new System.Drawing.Size(505, 24);
+            this.lblPuanBakiye.TabIndex = 22;
+            this.lblPuanBakiye.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // chkPuanKullan
+            // 
+            this.chkPuanKullan.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.chkPuanKullan.Font = new System.Drawing.Font("Microsoft YaHei", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.chkPuanKullan.Location = new System.Drawing.Point(372, 664);
+            this.chkPuanKullan.Name = "chkPuanKullan";
+            this.chkPuanKullan.Size = new System.Drawing.Size(160, 26);
+            this.chkPuanKullan.TabIndex = 23;
+            this.chkPuanKullan.Text = "Puan kullan";
+            this.chkPuanKullan.UseVisualStyleBackColor = false;
+            this.chkPuanKullan.CheckedChanged += new System.EventHandler(this.chkPuanKullan_CheckedChanged);
+            // 
+            // lblIndirim
+            // 
+            this.lblIndirim.BackColor = System.Drawing.Color.Moccasin;
+            this.lblIndirim.Font = new System.Drawing.Font("Microsoft YaHei", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lblIndirim.Location = new System.Drawing.Point(535, 664);
+            this.lblIndirim.Name = "lblIndirim";
+            this.lblIndirim.Size = new System.Drawing.Size(342, 26);
+            this.lblIndirim.TabIndex = 24;
+            this.lblIndirim.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // SiparisYonetimForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -311,6 +346,9 @@
             this.BackgroundImage = global::RestoranSiparisVeSadakatSistemi.Properties.Resources._55c759af_8bf5_4b18_9346_9f21411a24b4;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1412, 795);
+            this.Controls.Add(this.lblIndirim);
+            this.Controls.Add(this.chkPuanKullan);
+            this.Controls.Add(this.lblPuanBakiye);
             this.Controls.Add(this.lblMasa);
             this.Controls.Add(this.dgwGecmisSiparisler);
             this.Controls.Add(this.lblGecmisSiparisler);
@@ -369,5 +407,8 @@
         private System.Windows.Forms.Label lblGecmisSiparisler;
         private System.Windows.Forms.DataGridView dgwGecmisSiparisler;
         private System.Windows.Forms.Label lblMasa;
+        private System.Windows.Forms.Label lblPuanBakiye;
+        private System.Windows.Forms.CheckBox chkPuanKullan;
+        private System.Windows.Forms.Label lblIndirim;
     }
 }

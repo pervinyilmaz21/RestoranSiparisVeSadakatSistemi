@@ -22,6 +22,8 @@ namespace RestoranSiparisVeSadakatSistemi
 
         private void MasaYonetimForm_Load(object sender, EventArgs e)
         {
+            if (!YetkiKontrolu.YoneticiMi(this)) return;   // Hafta 13: yalnızca yönetici
+
             try
             {
                 MasalariListele(null);

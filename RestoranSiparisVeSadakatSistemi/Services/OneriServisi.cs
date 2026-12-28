@@ -109,7 +109,8 @@ namespace RestoranSiparisVeSadakatSistemi.Services
                 "1) Yalnızca menüde yazan ürünleri, adlarını menüdeki gibi aynen yazarak öner. " +
                 "2) En fazla 3 farklı ürün öner, aynı ürünü iki kez yazma; menüde 3'ten az ürün varsa olanları öner. müşterinin sevdiği kategorilere yakın ama mümkünse daha önce denemediği ürünleri seç. " +
                 "3) Her öneri için en fazla 15 kelimelik Türkçe bir neden yaz. " +
-                "4) Müşteriye özel, en fazla 2 cümlelik Türkçe bir kampanya metni yaz; indirim oranı en fazla %10 olsun. " +
+                "4) Müşteriye özel, en fazla 2 cümlelik Türkçe bir kampanya metni yaz. Restoranda yüzde indirim, bedava ürün ya da hediye YOKTUR; bunları asla vaat etme. " +
+                "Tek gerçek avantaj sadakat puanıdır: her 10 TL harcamaya 1 puan kazanılır, 100 puan sonraki siparişte 10 TL indirim sağlar. Kampanya metninde yalnızca bu puan sistemini kullan. " +
                 "5) Yanıtı yalnızca şu JSON biçiminde ver, başka hiçbir şey yazma: " +
                 "{\"oneriler\":[{\"urun\":\"...\",\"neden\":\"...\"}],\"kampanya\":\"...\"}";
 
@@ -216,7 +217,7 @@ namespace RestoranSiparisVeSadakatSistemi.Services
             }
         }
 
-        // Yapay zeka ciktisini dogrular: sadece menude olan urunler, en fazla 3, indirim en fazla %10
+        // Yapay zeka ciktisini dogrular: sadece menude olan urunler, en fazla 3; uygulamada olmayan indirim vaadi kabul edilmez
         private static OneriSonucu CiktiyiDogrula(string cikti, List<MenuUrunu> menu)
         {
             if (string.IsNullOrWhiteSpace(cikti))
@@ -283,14 +284,11 @@ namespace RestoranSiparisVeSadakatSistemi.Services
                 kampanya = kampanya.Substring(0, 300);
             }
 
-            Match eslesme = Regex.Match(kampanya, @"%\s*(\d+)|(\d+)\s*%");
-            if (eslesme.Success)
+            // Hafta 13 test bulgusu: AI "%10 indirim" gibi uygulamada olmayan bir avantaj vaat ediyordu.
+            // Yuzde indirim, bedava veya hediye iceren metin gelirse varsayilan kampanya gosterilir.
+            if (Regex.IsMatch(kampanya, @"%|yüzde|bedava|ücretsiz|hediye", RegexOptions.IgnoreCase))
             {
-                string sayi = eslesme.Groups[1].Success ? eslesme.Groups[1].Value : eslesme.Groups[2].Value;
-                if (int.Parse(sayi) > 10)
-                {
-                    kampanya = "";
-                }
+                kampanya = "";
             }
 
             sonuc.Kampanya = kampanya == "" ? VarsayilanKampanya : kampanya;

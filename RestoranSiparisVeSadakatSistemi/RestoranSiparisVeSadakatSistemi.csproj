@@ -113,6 +113,10 @@
     <Compile Include="Migrations\202612040633573_MasaTablosu.Designer.cs">
       <DependentUpon>202612040633573_MasaTablosu.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202612281133337_Hafta13_UrunKorumaVePuanIndirimi.cs" />
+    <Compile Include="Migrations\202612281133337_Hafta13_UrunKorumaVePuanIndirimi.Designer.cs">
+      <DependentUpon>202612281133337_Hafta13_UrunKorumaVePuanIndirimi.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="MasaYonetimForm.cs">
       <SubType>Form</SubType>
@@ -122,6 +126,12 @@
     </Compile>
     <Compile Include="Models\Kategori.cs" />
     <Compile Include="Models\Masa.cs" />
+    <Compile Include="MusteriPanelForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MusteriPanelForm.Designer.cs">
+      <DependentUpon>MusteriPanelForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\Musteri.cs" />
     <Compile Include="Models\Odeme.cs" />
     <Compile Include="Models\PuanHareket.cs" />
@@ -146,6 +156,8 @@
     <Compile Include="Services\MasaServisi.cs" />
     <Compile Include="Services\OdemeServisi.cs" />
     <Compile Include="Services\OneriServisi.cs" />
+    <Compile Include="Services\Oturum.cs" />
+    <Compile Include="Services\PuanServisi.cs" />
     <Compile Include="Services\RaporServisi.cs" />
     <Compile Include="SifreSifirlamaForm.cs">
       <SubType>Form</SubType>
@@ -154,6 +166,7 @@
       <DependentUpon>SifreSifirlamaForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SifreYardimcisi.cs" />
+    <Compile Include="YetkiKontrolu.cs" />
     <Compile Include="SiparisYonetimForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -196,6 +209,9 @@
     <EmbeddedResource Include="Migrations\202612040633573_MasaTablosu.resx">
       <DependentUpon>202612040633573_MasaTablosu.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202612281133337_Hafta13_UrunKorumaVePuanIndirimi.resx">
+      <DependentUpon>202612281133337_Hafta13_UrunKorumaVePuanIndirimi.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -214,6 +230,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MasaYonetimForm.resx">
       <DependentUpon>MasaYonetimForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MusteriPanelForm.resx">
+      <DependentUpon>MusteriPanelForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="QrSiparisForm.resx">
       <DependentUpon>QrSiparisForm.cs</DependentUpon>

@@ -21,6 +21,8 @@ namespace RestoranSiparisVeSadakatSistemi
 
         private void RaporForm_Load(object sender, EventArgs e)
         {
+            if (!YetkiKontrolu.YoneticiMi(this)) return;   // Hafta 13: ciro ve raporlar yalnızca yönetici içindir
+
             // Varsayılan aralık: 2 ay önceki ayın başından bugüne
             DateTime bugun = DateTime.Today;
             dtpBaslangic.Value = new DateTime(bugun.Year, bugun.Month, 1).AddMonths(-2);
@@ -70,7 +72,8 @@ namespace RestoranSiparisVeSadakatSistemi
                 "Sipariş veren müşteri: " + o.MusteriSayisi + "   Tekrar eden: " + o.TekrarEdenMusteri +
                 " (%" + o.TekrarOrani + ")" + Environment.NewLine +
                 "Sadık müşterilerin ciro payı: %" + o.SadikMusteriCiroPayi + Environment.NewLine +
-                "Dağıtılan sadakat puanı: " + o.DagitilanPuan;
+                "Dağıtılan / kullanılan puan: " + o.DagitilanPuan + " / " + o.KullanilanPuan +
+                " (indirim: " + o.ToplamIndirim.ToString("N2") + " TL)";
 
             lblOzetMetni.Text = r.OzetMetni;
             lblUyari.Text = r.VeriUyarisi;
@@ -213,6 +216,8 @@ namespace RestoranSiparisVeSadakatSistemi
             sb.AppendLine("Tekrar oranı (%);" + o.TekrarOrani);
             sb.AppendLine("Sadık müşteri ciro payı (%);" + o.SadikMusteriCiroPayi);
             sb.AppendLine("Dağıtılan puan;" + o.DagitilanPuan);
+            sb.AppendLine("Kullanılan puan;" + o.KullanilanPuan);
+            sb.AppendLine("Puanla indirim (TL);" + o.ToplamIndirim.ToString("0.00"));
             sb.AppendLine("Özet;" + Alan(r.OzetMetni));
             if (!string.IsNullOrEmpty(r.VeriUyarisi))
             {

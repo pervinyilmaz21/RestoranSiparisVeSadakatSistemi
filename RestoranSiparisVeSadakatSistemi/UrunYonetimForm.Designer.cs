@@ -47,7 +47,6 @@
             this.btnTemizle = new System.Windows.Forms.Button();
             this.btnSipariseGec = new System.Windows.Forms.Button();
             this.btnMasaYonetimi = new System.Windows.Forms.Button();
-            this.btnQrSiparis = new System.Windows.Forms.Button();
             this.btnSatisRaporu = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUrunler)).BeginInit();
             this.SuspendLayout();
@@ -263,18 +262,6 @@
             this.btnMasaYonetimi.UseVisualStyleBackColor = false;
             this.btnMasaYonetimi.Click += new System.EventHandler(this.btnMasaYonetimi_Click);
             // 
-            // btnQrSiparis
-            // 
-            this.btnQrSiparis.BackColor = System.Drawing.Color.Moccasin;
-            this.btnQrSiparis.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnQrSiparis.Location = new System.Drawing.Point(790, 728);
-            this.btnQrSiparis.Name = "btnQrSiparis";
-            this.btnQrSiparis.Size = new System.Drawing.Size(231, 38);
-            this.btnQrSiparis.TabIndex = 19;
-            this.btnQrSiparis.Text = "QR İLE SİPARİŞ";
-            this.btnQrSiparis.UseVisualStyleBackColor = false;
-            this.btnQrSiparis.Click += new System.EventHandler(this.btnQrSiparis_Click);
-            // 
             // btnSatisRaporu
             // 
             this.btnSatisRaporu.BackColor = System.Drawing.Color.Moccasin;
@@ -295,7 +282,6 @@
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1279, 809);
             this.Controls.Add(this.btnSatisRaporu);
-            this.Controls.Add(this.btnQrSiparis);
             this.Controls.Add(this.btnMasaYonetimi);
             this.Controls.Add(this.btnSipariseGec);
             this.Controls.Add(this.btnTemizle);
@@ -345,7 +331,6 @@
         private System.Windows.Forms.Button btnTemizle;
         private System.Windows.Forms.Button btnSipariseGec;
         private System.Windows.Forms.Button btnMasaYonetimi;
-        private System.Windows.Forms.Button btnQrSiparis;
         private System.Windows.Forms.Button btnSatisRaporu;
     }
 }

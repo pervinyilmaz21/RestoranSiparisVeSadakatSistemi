@@ -28,10 +28,19 @@ namespace RestoranSiparisVeSadakatSistemi.Data
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
+            // Hafta 13: WithMany() yerine Siparis.PuanHareketleri verildi; fazladan oluşan Siparis_SiparisID sütunu kalkar
             modelBuilder.Entity<PuanHareket>()
                 .HasRequired(p => p.Siparis)
-                .WithMany()
+                .WithMany(s => s.PuanHareketleri)
                 .HasForeignKey(p => p.SiparisID)
+                .WillCascadeOnDelete(false);
+
+            // Hafta 13 (hata düzeltme): Ürün silinince geçmiş sipariş satırları da siliniyordu (cascade delete).
+            // Artık siparişte kullanılmış bir ürün veritabanı seviyesinde de silinemez.
+            modelBuilder.Entity<SiparisDetay>()
+                .HasRequired(d => d.Urun)
+                .WithMany(u => u.SiparisDetaylari)
+                .HasForeignKey(d => d.UrunID)
                 .WillCascadeOnDelete(false);
             base.OnModelCreating(modelBuilder);
         }

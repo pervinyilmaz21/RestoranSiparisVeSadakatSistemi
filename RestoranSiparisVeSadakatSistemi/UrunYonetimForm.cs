@@ -23,6 +23,9 @@ namespace RestoranSiparisVeSadakatSistemi
 
         private void UrunYonetimForm_Load(object sender, EventArgs e)
         {
+            if (!YetkiKontrolu.YoneticiMi(this)) return;   // Hafta 13: bu panel yalnızca yönetici içindir
+            this.Text = "Yönetici Paneli - " + Services.Oturum.AdSoyad;
+
             KategorileriYukle();
             UrunleriListele();
         }
@@ -174,9 +177,22 @@ namespace RestoranSiparisVeSadakatSistemi
                         var urun =db.Urunler.Find( secilenID);
                         if (urun != null)
                         {
-                            db.Urunler.Remove(urun);
-                            db.SaveChanges();
-                            MessageBox.Show("Ürün silindi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            // Hafta 13 (hata düzeltme): siparişte kullanılmış ürün silinirse geçmiş satışlar kayboluyordu.
+                            // Böyle bir ürün silinmez, pasife alınır (menüde görünmez ama satış geçmişi korunur).
+                            bool siparisteKullanildi = db.SiparisDetaylari.Any(d => d.UrunID == secilenID);
+                            if (siparisteKullanildi)
+                            {
+                                urun.AktifMi = false;
+                                db.SaveChanges();
+                                MessageBox.Show("Bu ürün geçmiş siparişlerde kullanıldığı için silinmedi, pasife alındı.\nMenüde görünmez ama satış geçmişi korunur.",
+                                    "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            }
+                            else
+                            {
+                                db.Urunler.Remove(urun);
+                                db.SaveChanges();
+                                MessageBox.Show("Ürün silindi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            }
                             UrunleriListele();
                         }
                     }
@@ -235,15 +251,6 @@ namespace RestoranSiparisVeSadakatSistemi
             MasaYonetimForm masaFormu = new MasaYonetimForm();
             masaFormu.FormClosed += (s, e2) => this.Show();
             masaFormu.Show();
-            this.Hide();
-        }
-
-        // Hafta 11: müşterinin masadaki QR kodu okutarak sipariş vermesi
-        private void btnQrSiparis_Click(object sender, EventArgs e)
-        {
-            QrSiparisForm qrFormu = new QrSiparisForm();
-            qrFormu.FormClosed += (s, e2) => this.Show();
-            qrFormu.Show();
             this.Hide();
         }
 

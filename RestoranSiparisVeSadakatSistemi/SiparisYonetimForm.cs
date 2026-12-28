@@ -48,6 +48,8 @@ namespace RestoranSiparisVeSadakatSistemi
             {
                 lblMasa.Text = "Masasız sipariş (kasa)";
             }
+
+            PuanBilgisiniGuncelle(); // Hafta 13
         }
 
         private void SepetTablosunuOlustur()
@@ -59,6 +61,65 @@ namespace RestoranSiparisVeSadakatSistemi
             sepetTablosu.Columns.Add("ToplamTutar", typeof(decimal));
 
             dgwSepet.DataSource = sepetTablosu;
+
+            // Hafta 13: sepet değiştikçe kullanılabilir puan ve indirim yeniden hesaplanır
+            sepetTablosu.RowChanged += (s, e) => PuanBilgisiniGuncelle();
+            sepetTablosu.RowDeleted += (s, e) => PuanBilgisiniGuncelle();
+            sepetTablosu.TableCleared += (s, e) => PuanBilgisiniGuncelle();
+        }
+
+        // Hafta 13: sepetin indirimsiz toplamı
+        private decimal SepetToplami()
+        {
+            decimal toplam = 0;
+            foreach (DataRow row in sepetTablosu.Rows)
+            {
+                if (row.RowState == DataRowState.Deleted)
+                {
+                    continue;
+                }
+                toplam += Convert.ToInt32(row["Adet"]) * Convert.ToDecimal(row["BirimFiyat"]);
+            }
+            return toplam;
+        }
+
+        // Hafta 13: seçili müşterinin puan bakiyesi
+        private int SeciliMusteriPuani()
+        {
+            int musteriId;
+            if (cmbMusteriler.SelectedValue == null || !int.TryParse(cmbMusteriler.SelectedValue.ToString(), out musteriId))
+            {
+                return 0;
+            }
+            using (var db = new AppDbContext())
+            {
+                return db.Musteriler.Where(m => m.MusteriID == musteriId).Select(m => m.Toplampuan).FirstOrDefault();
+            }
+        }
+
+        // Hafta 13: puan bakiyesi, bu sepette kullanılabilecek puan ve indirim bilgisini gösterir
+        private void PuanBilgisiniGuncelle()
+        {
+            if (lblPuanBakiye == null)
+            {
+                return;
+            }
+
+            int bakiye = SeciliMusteriPuani();
+            decimal araToplam = SepetToplami();
+            int kullanilabilir = PuanServisi.KullanilabilirPuan(bakiye, araToplam);
+
+            lblPuanBakiye.Text = "Puan: " + bakiye + " (100 puan = 10 TL) | Bu sepette en fazla " +
+                                 PuanServisi.IndirimTutari(kullanilabilir).ToString("N2") + " TL";
+
+            int kullanilacak = chkPuanKullan.Checked ? kullanilabilir : 0;
+            decimal indirim = PuanServisi.IndirimTutari(kullanilacak);
+            lblIndirim.Text = "İndirim: " + indirim.ToString("N2") + " TL | Ödenecek: " + (araToplam - indirim).ToString("N2") + " TL";
+        }
+
+        private void chkPuanKullan_CheckedChanged(object sender, EventArgs e)
+        {
+            PuanBilgisiniGuncelle();
         }
 
         private void UrunleriGetir()
@@ -66,7 +127,8 @@ namespace RestoranSiparisVeSadakatSistemi
             using (var db = new AppDbContext()) 
             {
                 
-                dgwUrunler.DataSource = db.Urunler.Select(u => new {
+                // Hafta 13 (hata düzeltme): pasif ürünler sipariş ekranında görünüyordu, artık sadece aktif ürünler listelenir
+                dgwUrunler.DataSource = db.Urunler.Where(u => u.AktifMi).Select(u => new {
                     u.UrunID,
                     u.UrunAdi,
                     u.Fiyat,
@@ -79,7 +141,17 @@ namespace RestoranSiparisVeSadakatSistemi
         {
             using (var db = new AppDbContext())
             {
-                cmbMusteriler.DataSource = db.Musteriler.ToList();
+                // Hafta 13: yönetici tüm müşterileri seçebilir (kasa), müşteri yalnızca kendini görür
+                if (Oturum.YoneticiMi)
+                {
+                    cmbMusteriler.DataSource = db.Musteriler.ToList();
+                }
+                else
+                {
+                    int benimId = Oturum.MusteriID;
+                    cmbMusteriler.DataSource = db.Musteriler.Where(m => m.MusteriID == benimId).ToList();
+                    cmbMusteriler.Enabled = false;
+                }
                 cmbMusteriler.DisplayMember = "AdSoyad";
                 cmbMusteriler.ValueMember = "MusteriID";
             }
@@ -128,6 +200,7 @@ namespace RestoranSiparisVeSadakatSistemi
             try
             {
                 GecmisSiparisleriGetir();
+                PuanBilgisiniGuncelle(); // Hafta 13
             }
             catch (Exception ex)
             {
@@ -164,6 +237,13 @@ namespace RestoranSiparisVeSadakatSistemi
                 MessageBox.Show("Lütfen 16 haneli kart numarasını girin!");
                 return;
             }
+            // Hafta 13: müşteri yalnızca kendi adına sipariş verebilir (yönetici herkes adına)
+            int siparisMusteriId = Convert.ToInt32(cmbMusteriler.SelectedValue);
+            if (!YetkiServisi.SiparisVerebilirMi(Oturum.Rol, Oturum.MusteriID, siparisMusteriId))
+            {
+                MessageBox.Show("Bu müşteri adına sipariş verme yetkiniz yok.", "Yetkisiz işlem", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             if (masaId.HasValue) // Hafta 11: ödemeden önce masa hâlâ sipariş alabiliyor mu?
             {
                 IslemSonucu masaKontrol = masaServisi.MasaSiparisAlabilirMi(masaId.Value);
@@ -175,11 +255,12 @@ namespace RestoranSiparisVeSadakatSistemi
             }
 
             // ---- 2) Toplam tutarı hesapla (ödemeden önce lazım) ----
-            decimal genelToplam = 0;
-            foreach (DataRow row in sepetTablosu.Rows)
-            {
-                genelToplam += Convert.ToInt32(row["Adet"]) * Convert.ToDecimal(row["BirimFiyat"]);
-            }
+            decimal araToplam = SepetToplami();
+
+            // Hafta 13: puanla indirim (100 puan = 10 TL, en fazla sepetin %50'si)
+            int kullanilanPuan = chkPuanKullan.Checked ? PuanServisi.KullanilabilirPuan(SeciliMusteriPuani(), araToplam) : 0;
+            decimal indirimTutari = PuanServisi.IndirimTutari(kullanilanPuan);
+            decimal genelToplam = araToplam - indirimTutari;   // Ödenecek (net) tutar
 
             btnSiparisiTamamla.Enabled = false; // Ödeme sürerken tekrar basılmasın
             try
@@ -225,7 +306,7 @@ namespace RestoranSiparisVeSadakatSistemi
                             masa.Durum = MasaServisi.DurumDolu;     // Aynı SaveChanges ile masa "Dolu" olur
                         }
                     }
-                    yeniSiparis.SiparisDetayları = new System.Collections.Generic.List<SiparisDetay>();
+                    yeniSiparis.SiparisDetaylari = new System.Collections.Generic.List<SiparisDetay>();
 
                     foreach (DataRow row in sepetTablosu.Rows)
                     {
@@ -235,18 +316,33 @@ namespace RestoranSiparisVeSadakatSistemi
                             Adet = Convert.ToInt32(row["Adet"]),
                             BirimFiyat = Convert.ToDecimal(row["BirimFiyat"])
                         };
-                        yeniSiparis.SiparisDetayları.Add(detay);
+                        yeniSiparis.SiparisDetaylari.Add(detay);
                     }
 
-                    yeniSiparis.ToplamTutar = genelToplam;
+                    yeniSiparis.ToplamTutar = genelToplam;          // Ödenen (indirimli) tutar
+                    yeniSiparis.IndirimTutari = indirimTutari;      // Hafta 13
+                    yeniSiparis.KullanilanPuan = kullanilanPuan;    // Hafta 13
 
-                    kazanilanPuan = (int)(genelToplam / 10);
+                    kazanilanPuan = PuanServisi.KazanilanPuan(genelToplam);   // Hafta 13: puan, ödenen tutar üzerinden
                     yeniSiparis.KazanilanPuan = kazanilanPuan;
 
                     int musteriId = Convert.ToInt32(cmbMusteriler.SelectedValue);
                     var musteri = db.Musteriler.Find(musteriId);
                     if (musteri != null)
                     {
+                        // Hafta 13: harcanan puan bakiyeden düşülür ve eksi puan hareketi olarak kaydedilir
+                        if (kullanilanPuan > 0)
+                        {
+                            musteri.Toplampuan -= kullanilanPuan;
+                            db.PuanHareketleri.Add(new PuanHareket
+                            {
+                                MusteriID = musteri.MusteriID,
+                                Siparis = yeniSiparis,
+                                Puan = -kullanilanPuan,
+                                Tarih = DateTime.Now
+                            });
+                        }
+
                         musteri.Toplampuan += kazanilanPuan;
 
                         PuanHareket puanHareketi = new PuanHareket
@@ -281,6 +377,8 @@ namespace RestoranSiparisVeSadakatSistemi
 
                 sepetTablosu.Rows.Clear();
                 mskKartNo.Clear();
+                chkPuanKullan.Checked = false;   // Hafta 13
+                PuanBilgisiniGuncelle();          // Hafta 13: yeni bakiye görünsün
                 GecmisSiparisleriGetir(); // Hafta 10: yeni sipariş geçmişte hemen görünsün
 
                 // ---- 5) Müşteriye bildirim gönder (Mailtrap API) ----
@@ -288,6 +386,7 @@ namespace RestoranSiparisVeSadakatSistemi
                 string metin =
                     $"Merhaba {musteriAd},\n\n" +
                     $"#{siparisNo} numaralı siparişiniz alındı ve ödemeniz onaylandı.\n" +
+                    (indirimTutari > 0 ? $"Ara toplam: {araToplam:N2} TL\nPuan indirimi: -{indirimTutari:N2} TL ({kullanilanPuan} puan)\n" : "") +
                     $"Tutar: {genelToplam:N2} TL\n" +
                     $"İşlem No: {odeme.IslemNo}\n" +
                     (masaId.HasValue ? $"Masa: {masaNo}\n" : "") +

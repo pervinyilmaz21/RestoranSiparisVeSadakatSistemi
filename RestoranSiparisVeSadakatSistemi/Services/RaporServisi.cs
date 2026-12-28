@@ -18,6 +18,8 @@ namespace RestoranSiparisVeSadakatSistemi.Services
         public decimal TekrarOrani { get; set; }
         public decimal SadikMusteriCiroPayi { get; set; }
         public int DagitilanPuan { get; set; }
+        public int KullanilanPuan { get; set; }      // Hafta 13: siparişlerde harcanan puan
+        public decimal ToplamIndirim { get; set; }   // Hafta 13: puanla yapılan indirim toplamı (TL)
         public decimal MasaCirosu { get; set; }
         public decimal KasaCirosu { get; set; }
     }
@@ -78,6 +80,8 @@ namespace RestoranSiparisVeSadakatSistemi.Services
                         s.Tarih,
                         s.ToplamTutar,
                         s.KazanilanPuan,
+                        s.KullanilanPuan,
+                        s.IndirimTutari,
                         s.MasaID
                     })
                     .ToList();
@@ -162,6 +166,8 @@ namespace RestoranSiparisVeSadakatSistemi.Services
                 o.SatilanUrunAdedi = detaylar.Sum(d => d.Adet);
                 o.EnCokSatanUrun = rapor.Urunler.Count > 0 ? rapor.Urunler[0].Urun : "-";
                 o.DagitilanPuan = siparisler.Sum(s => s.KazanilanPuan);
+                o.KullanilanPuan = siparisler.Sum(s => s.KullanilanPuan);
+                o.ToplamIndirim = siparisler.Sum(s => s.IndirimTutari);
                 o.MasaCirosu = siparisler.Where(s => s.MasaID.HasValue).Sum(s => s.ToplamTutar);
                 o.KasaCirosu = o.ToplamCiro - o.MasaCirosu;
 
@@ -177,11 +183,13 @@ namespace RestoranSiparisVeSadakatSistemi.Services
                 decimal detayCirosu = rapor.Urunler.Sum(u => u.Ciro);
                 int misafirSiparis = siparisler.Count(s => !s.MusteriID.HasValue);
                 var uyarilar = new List<string>();
-                if (Math.Abs(detayCirosu - o.ToplamCiro) > 0.01m)
+                // Hafta 13: puanla indirim yapılan siparişlerde ödenen tutar = ürün satırları - indirim
+                decimal beklenenCiro = detayCirosu - o.ToplamIndirim;
+                if (Math.Abs(beklenenCiro - o.ToplamCiro) > 0.01m)
                 {
                     uyarilar.Add("Sipariş tutarları toplamı (" + o.ToplamCiro.ToString("N2") +
-                                 " TL) ile ürün satırları toplamı (" + detayCirosu.ToString("N2") +
-                                 " TL) farklı; bazı siparişlerin ürün detayı eksik olabilir.");
+                                 " TL) ile ürün satırları toplamı - indirim (" + beklenenCiro.ToString("N2") +
+                                 " TL) farklı; bazı eski siparişlerin ürün detayı eksik olabilir.");
                 }
                 if (misafirSiparis > 0)
                 {

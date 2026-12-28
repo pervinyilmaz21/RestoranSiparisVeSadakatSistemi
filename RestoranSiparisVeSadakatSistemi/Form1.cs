@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using RestoranSiparisVeSadakatSistemi.Data;
+using RestoranSiparisVeSadakatSistemi.Services;
 
 namespace RestoranSiparisVeSadakatSistemi
 {
@@ -41,10 +42,23 @@ namespace RestoranSiparisVeSadakatSistemi
                     .FirstOrDefault(m => m.Eposta == girilenEposta && m.SifreHash == sifrelenmisHali);
                 if (kullanici != null)
                 {
-                    MessageBox.Show($"Hoş geldiniz, {kullanici.AdSoyad}!", "Giriş Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    UrunYonetimForm yonetimForm= new UrunYonetimForm();
-                    yonetimForm.FormClosed += (s, args) => { txtSifre.Clear(); this.Show(); }; // Hafta 8: ürün ekranı kapanınca girişe geri dön
-                    yonetimForm.Show();
+                    // Hafta 13: oturum başlatılır ve kullanıcı rolüne göre kendi paneline yönlendirilir
+                    Oturum.Baslat(kullanici);
+                    string rolAdi = Oturum.YoneticiMi ? "Yönetici" : "Müşteri";
+                    MessageBox.Show($"Hoş geldiniz, {kullanici.AdSoyad}! ({rolAdi})", "Giriş Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    Form panel;
+                    if (Oturum.YoneticiMi)
+                    {
+                        panel = new UrunYonetimForm();   // Yönetici paneli: ürün, masa, sipariş, satış raporu
+                    }
+                    else
+                    {
+                        panel = new MusteriPanelForm();  // Müşteri paneli: QR ile sipariş, siparişlerim, puanım, öneri
+                    }
+
+                    panel.FormClosed += (s, args) => { Oturum.Kapat(); txtSifre.Clear(); this.Show(); }; // Panel kapanınca oturum kapanır, girişe dönülür
+                    panel.Show();
                     this.Hide();
                 }
                 else
