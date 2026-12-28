@@ -302,7 +302,8 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Name = "UrunYonetimForm";
-            this.Text = "UrunYonetimForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Yönetici Paneli";
             this.Load += new System.EventHandler(this.UrunYonetimForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewUrunler)).EndInit();
             this.ResumeLayout(false);

@@ -143,7 +143,8 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Name = "SifreSifirlamaForm";
-            this.Text = "SifreSifirlamaForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Şifre Sıfırlama";
             this.ResumeLayout(false);
             this.PerformLayout();
 

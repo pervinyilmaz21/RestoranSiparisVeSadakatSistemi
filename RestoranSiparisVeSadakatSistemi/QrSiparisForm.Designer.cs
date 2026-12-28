@@ -120,6 +120,7 @@
             this.Controls.Add(this.lblAciklama);
             this.Controls.Add(this.lblBaslik);
             this.Name = "QrSiparisForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "QR ile Sipariş";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.QrSiparisForm_FormClosed);
             ((System.ComponentModel.ISupportInitialize)(this.picQr)).EndInit();

@@ -66,7 +66,7 @@
             // 
             this.txtKullaniciAdi.BackColor = System.Drawing.Color.MistyRose;
             this.txtKullaniciAdi.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtKullaniciAdi.Location = new System.Drawing.Point(226, 71);
+            this.txtKullaniciAdi.Location = new System.Drawing.Point(261, 71);
             this.txtKullaniciAdi.Multiline = true;
             this.txtKullaniciAdi.Name = "txtKullaniciAdi";
             this.txtKullaniciAdi.Size = new System.Drawing.Size(294, 37);
@@ -87,7 +87,7 @@
             // 
             this.txtSifre.BackColor = System.Drawing.Color.MistyRose;
             this.txtSifre.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.txtSifre.Location = new System.Drawing.Point(226, 145);
+            this.txtSifre.Location = new System.Drawing.Point(261, 145);
             this.txtSifre.Name = "txtSifre";
             this.txtSifre.Size = new System.Drawing.Size(294, 30);
             this.txtSifre.TabIndex = 4;
@@ -125,7 +125,7 @@
             this.lnkSifremiUnuttum.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.lnkSifremiUnuttum.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.lnkSifremiUnuttum.LinkColor = System.Drawing.Color.Red;
-            this.lnkSifremiUnuttum.Location = new System.Drawing.Point(367, 222);
+            this.lnkSifremiUnuttum.Location = new System.Drawing.Point(402, 225);
             this.lnkSifremiUnuttum.Name = "lnkSifremiUnuttum";
             this.lnkSifremiUnuttum.Size = new System.Drawing.Size(153, 24);
             this.lnkSifremiUnuttum.TabIndex = 7;
@@ -149,7 +149,8 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Restoran Sipariş ve Sadakat Sistemi - Giriş";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

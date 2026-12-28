@@ -372,7 +372,8 @@
             this.Controls.Add(this.dgwUrunler);
             this.Controls.Add(this.label1);
             this.Name = "SiparisYonetimForm";
-            this.Text = "SiparisYonetimForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Sipariş";
             this.Load += new System.EventHandler(this.SiparisYonetimForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgwUrunler)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgwSepet)).EndInit();

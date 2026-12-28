@@ -262,7 +262,7 @@
             // btnDurumIlerlet
             //
             this.btnDurumIlerlet.BackColor = System.Drawing.Color.Moccasin;
-            this.btnDurumIlerlet.Font = new System.Drawing.Font("Microsoft YaHei", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnDurumIlerlet.Font = new System.Drawing.Font("Microsoft YaHei", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
             this.btnDurumIlerlet.Location = new System.Drawing.Point(660, 450);
             this.btnDurumIlerlet.Name = "btnDurumIlerlet";
             this.btnDurumIlerlet.Size = new System.Drawing.Size(300, 50);
@@ -308,6 +308,7 @@
             this.Controls.Add(this.lblMasalar);
             this.Controls.Add(this.lblBaslik);
             this.Name = "MasaYonetimForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Masa Yönetimi";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.MasaYonetimForm_FormClosed);
             this.Load += new System.EventHandler(this.MasaYonetimForm_Load);
