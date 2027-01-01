@@ -123,6 +123,7 @@ Ayrıntılı mimari ve veritabanı açıklaması: [docs/teknik-dokuman.md](docs/
 | 12 | Satış Raporu | Ciro ve sadakat metrikleri, grafikler, CSV dışa aktarma, veri tutarlılık kontrolü |
 | 13 | Test ve Hata Ayıklama | Yönetici/müşteri rolleri ve panelleri, puanla indirim, uçtan uca test, 7 hata düzeltmesi |
 | 14 | Dokümantasyon | README, teknik doküman, arayüz düzenlemeleri, Release sürümü |
+| 15 | Final Sürüm | Son kontroller, v1.0 sürümü, demo ve sunum hazırlığı |
 
 ## Güvenlik ve gizlilik
 - Şifreler düz metin olarak saklanmaz (SHA256 özet).
